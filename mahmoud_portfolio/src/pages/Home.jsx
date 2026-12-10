@@ -24,17 +24,11 @@ export default function Home() {
       <main className="effect-scanlines flex-grow pb-10 flex items-center min-h-screen px-4 md:px-margin overflow-hidden relative">
         <div className="max-w-container-max w-full flex justify-between items-center relative">
           <motion.div 
-            className="flex flex-col gap-stack-lg max-w-3xl"
+            className="flex flex-col gap-stack-lg max-w-3xl lg:w-3/5 relative z-10"
             variants={containerVariants}
             initial="hidden"
             animate="visible"
           >
-            {/* System Output */}
-            <motion.div variants={itemVariants} className="flex flex-col gap-unit border-l-2 border-outline-variant pl-4">
-              <span className="font-label-sm text-label-sm text-tertiary">INITIALIZING SEQUENCE...</span>
-              <span className="font-label-sm text-label-sm text-primary">ACCESS LEVEL: AUTHORIZED</span>
-            </motion.div>
-            
             {/* Hero Typography */}
             <motion.div variants={itemVariants} className="flex flex-col gap-stack-sm">
               <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-[0.15em] uppercase border-b border-outline-variant pb-stack-sm inline-block w-fit">
@@ -53,13 +47,16 @@ export default function Home() {
             {/* Action Area */}
             <motion.div variants={itemVariants} className="pt-stack-md">
               <Link
-                to="/projects"
+                to="/blog"
                 className="bg-primary-container text-on-primary-container font-label-md text-label-md px-6 py-4 border border-outline-variant hover:bg-tertiary-container hover:scale-[1.02] active:scale-[0.98] transition-all uppercase tracking-[0.15em] flex items-center gap-stack-sm group w-fit"
               >
-                ACCESS ARCHIVE
+                Browse the blog
                 <span className="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">
                   arrow_forward
                 </span>
+              </Link>
+              <Link to="/blog/nikke-launcher-investigation" className="mt-4 inline-block font-body-md text-on-surface-variant underline underline-offset-4">
+                How I investigated the NIKKE launcher compromise on my PC
               </Link>
             </motion.div>
           </motion.div>

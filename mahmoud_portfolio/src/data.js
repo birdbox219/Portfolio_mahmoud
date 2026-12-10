@@ -7,7 +7,7 @@ import log4Img from './assets/LOG_4_updated.webp';
 export const PORTFOLIO_DATA = {
   // Global Operator Data
   operator: {
-    name: "Mahmoud Elsayed Musa",
+    name: "Mahmoud Elsayed",
     status: "DFIR Engineer",
     id: "ID_OP_042",
     resumeUrl: resumePdf,
@@ -15,9 +15,9 @@ export const PORTFOLIO_DATA = {
 
   // Home Page Data
   home: {
-    title: "M_a_h_m_o_u_d// DEV",
-    subtitle: "GAME DEVELOPER",
-    bio: "Building gameplay systems where mechanics and meaning evolve together.",
+    title: "Mahmoud Elsayed",
+    subtitle: "DFIR Engineer | Reverse Engineering",
+    bio: "I investigate Windows incidents, reverse engineer Android applications, and build forensic tools.",
   },
 
   // Personnel Profile (About)

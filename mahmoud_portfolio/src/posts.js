@@ -5,7 +5,7 @@ export const posts = [
   {
     slug: 'nikke-launcher-investigation',
     topic: 'Windows forensics',
-    date: '2026-12-10',
+    date: '2026-11-06',
     intro: 'Two launcher logs recorded a download and an agent startup less than a second apart. A Windows shadow copy preserved the earlier trail.',
     markdown: nikke,
   },
@@ -18,5 +18,8 @@ export const posts = [
   },
 ].map(post => {
   const [heading, ...body] = post.markdown.trim().split('\n');
-  return { ...post, title: heading.replace(/^# /, ''), body: body.join('\n') };
+  const displayDate = new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+  }).format(new Date(post.date));
+  return { ...post, displayDate, title: heading.replace(/^# /, ''), body: body.join('\n') };
 });

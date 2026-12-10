@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import * as gameAudio from '../utils/gameAudio';
 
 const GAME_DURATION = 30;
 const PLAYER_SIZE = 8;
@@ -106,7 +105,6 @@ export default function SignalPurge({ onWin, onFail }) {
         vx: Math.cos(g.aimAngle) * SHOT_SPEED,
         vy: Math.sin(g.aimAngle) * SHOT_SPEED,
       });
-      gameAudio.playFireSound();
     };
 
     const onKeyDown = (e) => {
@@ -197,7 +195,6 @@ export default function SignalPurge({ onWin, onFail }) {
         g.enemies.forEach(e => burstParticles(e.x, e.y, 6));
         g.enemies = [];
         g.enemyBullets = [];
-        gameAudio.playWinSound();
         setTimeout(onWin, 2500);
       }
       // Fail — static noise burst
@@ -207,7 +204,6 @@ export default function SignalPurge({ onWin, onFail }) {
         g.overlayText = 'SYSTEM_COMPROMISED';
         g.shakeIntensity = 18;
         g.flashAlpha = 0.6;
-        gameAudio.playFailSound();
         setTimeout(onFail, 2000);
       }
 
@@ -308,10 +304,8 @@ export default function SignalPurge({ onWin, onFail }) {
                 enemiesHit.add(ei);
                 g.purgeCount++;
                 g.flashAlpha = Math.min(g.flashAlpha + 0.08, 0.4);
-                gameAudio.playHitSound(e.type === 'TURRET' ? 'PULSE' : 'DRIFT');
                 burstParticles(e.x, e.y, 8);
               } else {
-                gameAudio.playHitSound('STAGGER');
               }
             }
           });
@@ -359,7 +353,6 @@ export default function SignalPurge({ onWin, onFail }) {
             g.invulnFrames = 60; // ~1s invulnerability (was 45)
             g.shakeIntensity = 8;
             g.flashAlpha = 0.3;
-            gameAudio.playCoreDamageSound();
           }
         }
       }

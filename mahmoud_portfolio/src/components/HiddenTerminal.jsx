@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { useGameState, PHASES } from '../context/GameStateContext';
 import { PORTFOLIO_DATA } from '../data';
-import * as gameAudio from '../utils/gameAudio';
 import SignalPurge from './SignalPurge';
 import './HiddenTerminal.css';
 
@@ -225,7 +224,6 @@ export default function HiddenTerminal() {
       addLog('LOADING PURGE_SEQUENCE...', 'system');
       setTimeout(() => {
         dispatch({ type: 'VERIFICATION_COMPLETE' });
-        gameAudio.playGlitchSound();
         setTimeout(() => startGameTransition(), 800);
       }, 1200);
     }
@@ -268,7 +266,6 @@ export default function HiddenTerminal() {
   const handleKeyInput = (e) => {
     // Only play key sound for printable characters
     if (e.key.length === 1) {
-      gameAudio.playTerminalKey();
     }
   };
 

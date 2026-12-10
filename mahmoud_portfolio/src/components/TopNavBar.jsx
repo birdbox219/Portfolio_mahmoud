@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useAudio } from '../context/AudioContext';
 import { PORTFOLIO_DATA } from '../data';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -7,7 +6,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { navItems } from '../navigation';
 
 export default function TopNavBar() {
-  const { isAudioEnabled, toggleAudio } = useAudio();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
 
@@ -48,20 +46,7 @@ export default function TopNavBar() {
               </span>
             </a>
 
-            <button
-              aria-label="Toggle audio" aria-pressed={isAudioEnabled} onClick={toggleAudio}
-              className="flex items-center gap-1 md:gap-2 hover:bg-[#DCD8C0] dark:hover:bg-[#4A4941] transition-colors px-2 md:px-3 py-2 rounded-DEFAULT opacity-70 duration-75"
-            >
-              <span className="material-symbols-outlined text-[20px]">
-                {isAudioEnabled ? 'volume_up' : 'volume_off'}
-              </span>
-              <span className="font-label-sm mt-0.5 tracking-[0.1em] hidden md:inline">
-                AUDIO: {isAudioEnabled ? 'ON' : 'OFF'}
-              </span>
-            </button>
-
-            
-          </div>
+</div>
         </div>
       </header>
 
@@ -84,7 +69,7 @@ export default function TopNavBar() {
               <nav>
                 <ul className="flex flex-col gap-2">
                   {navItems.map((item) => {
-                    const active = location.pathname === item.path;
+                    const active = location.pathname === item.path || location.pathname.startsWith(item.path + "/");
                     return (
                       <li key={item.path}>
                         <Link
