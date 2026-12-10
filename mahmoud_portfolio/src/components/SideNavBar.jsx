@@ -2,14 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { PORTFOLIO_DATA } from '../data';
 
-const navItems = [
-  { path: '/', label: 'SYSTEM_BOOT', icon: 'power_settings_new' },
-  { path: '/projects', label: 'DATA_ARCHIVE', icon: 'folder_open' },
-  { path: '/log', label: 'PROJECT_LOG', icon: 'receipt_long' },
-  { path: '/skills', label: 'SYSTEM_STATUS', icon: 'analytics' },
-  { path: '/profile', label: 'PERSONNEL_PROFILE', icon: 'account_circle' },
-  { path: '/terminal', label: 'TERMINAL_SESSION', icon: 'terminal' },
-];
+import { navItems } from '../navigation';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -36,17 +29,17 @@ export default function SideNavBar() {
   };
 
   return (
-    <nav className="hidden md:flex fixed left-0 top-0 h-full z-40 pt-20 border-r w-64 bg-[#F2F1E8] dark:bg-[#1A1915] border-[#4A4941]/20 dark:border-[#DCD8C0]/10 font-['Space_Grotesk'] uppercase tracking-widest text-[11px] flex-col">
+    <nav className="hidden md:flex fixed left-0 top-0 h-full z-40 pt-20 border-r w-64 bg-[#F2F1E8] dark:bg-[#1A1915] border-[#4A4941]/20 dark:border-[#DCD8C0]/10 font-['Space_Grotesk'] uppercase tracking-widest text-[14px] flex-col">
       <div className="p-6 border-b border-[#4A4941]/10 dark:border-[#DCD8C0]/10 mb-4">
         <div className="w-12 h-12 bg-primary-container border border-outline-variant flex items-center justify-center mb-3">
           <img
             src={PORTFOLIO_DATA.about.image}
-            alt="Operator"
+            alt=""
             className="w-full h-full object-cover"
           />
         </div>
         <div className="text-[#4A4941] dark:text-[#DCD8C0] font-bold text-sm">{PORTFOLIO_DATA.operator.name}</div>
-        <div className="text-[#4A4941]/60 dark:text-[#DCD8C0]/50 text-[9px] mt-1">{PORTFOLIO_DATA.operator.status}</div>
+        <div className="text-[#4A4941]/60 dark:text-[#DCD8C0]/50 text-[12px] mt-1">{PORTFOLIO_DATA.operator.status}</div>
       </div>
       <motion.ul
         className="flex flex-col w-full"

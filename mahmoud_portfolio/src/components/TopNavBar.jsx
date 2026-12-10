@@ -4,14 +4,7 @@ import { PORTFOLIO_DATA } from '../data';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const navItems = [
-  { path: '/', label: 'SYSTEM_BOOT', icon: 'power_settings_new' },
-  { path: '/projects', label: 'DATA_ARCHIVE', icon: 'folder_open' },
-  { path: '/log', label: 'PROJECT_LOG', icon: 'receipt_long' },
-  { path: '/skills', label: 'SYSTEM_STATUS', icon: 'analytics' },
-  { path: '/profile', label: 'PERSONNEL_PROFILE', icon: 'account_circle' },
-  { path: '/terminal', label: 'TERMINAL_SESSION', icon: 'terminal' },
-];
+import { navItems } from '../navigation';
 
 export default function TopNavBar() {
   const { isAudioEnabled, toggleAudio } = useAudio();
@@ -26,7 +19,7 @@ export default function TopNavBar() {
         <div className="flex items-center gap-2 md:gap-4">
           {/* Mobile Menu Toggle */}
           <button
-            onClick={toggleMenu}
+            aria-label="Toggle navigation" aria-expanded={isMenuOpen} onClick={toggleMenu}
             className="md:hidden p-2 hover:bg-[#DCD8C0] dark:hover:bg-[#4A4941] transition-colors rounded-DEFAULT"
           >
             <span className="material-symbols-outlined text-[24px]">
@@ -35,7 +28,7 @@ export default function TopNavBar() {
           </button>
 
           <span className="text-sm md:text-lg font-bold tracking-widest text-[#4A4941] dark:text-[#DCD8C0] whitespace-nowrap">
-            MAHMOUD_ELSAIED <span className="hidden sm:inline">// PORTFOLIO</span>
+            Mahmoud Elsayed <span className="hidden sm:inline">// PORTFOLIO</span>
           </span>
         </div>
 
@@ -43,7 +36,7 @@ export default function TopNavBar() {
           <div className="flex items-center gap-2 md:gap-4">
             {/* Resume Download */}
             <a
-              href={PORTFOLIO_DATA.operator.resumeUrl}
+              aria-label="Download CV" href={PORTFOLIO_DATA.operator.resumeUrl}
               download
               className="flex items-center gap-1 md:gap-2 hover:bg-[#DCD8C0] dark:hover:bg-[#4A4941] transition-colors px-2 md:px-3 py-2 rounded-DEFAULT opacity-70 duration-75 border border-transparent hover:border-current"
             >
@@ -51,12 +44,12 @@ export default function TopNavBar() {
                 download
               </span>
               <span className="font-label-sm mt-0.5 tracking-[0.1em] hidden sm:inline">
-                RESUME
+                CV
               </span>
             </a>
 
             <button
-              onClick={toggleAudio}
+              aria-label="Toggle audio" aria-pressed={isAudioEnabled} onClick={toggleAudio}
               className="flex items-center gap-1 md:gap-2 hover:bg-[#DCD8C0] dark:hover:bg-[#4A4941] transition-colors px-2 md:px-3 py-2 rounded-DEFAULT opacity-70 duration-75"
             >
               <span className="material-symbols-outlined text-[20px]">
@@ -67,14 +60,7 @@ export default function TopNavBar() {
               </span>
             </button>
 
-            <div className="hidden sm:flex items-center gap-2">
-              <button className="hover:bg-[#DCD8C0] dark:hover:bg-[#4A4941] transition-colors p-2 rounded-DEFAULT opacity-70 duration-75">
-                <span className="material-symbols-outlined text-[20px]">language</span>
-              </button>
-              <button className="hover:bg-[#DCD8C0] dark:hover:bg-[#4A4941] transition-colors p-2 rounded-DEFAULT opacity-70 duration-75">
-                <span className="material-symbols-outlined text-[20px]">wifi</span>
-              </button>
-            </div>
+            
           </div>
         </div>
       </header>
@@ -120,10 +106,7 @@ export default function TopNavBar() {
                 </ul>
               </nav>
 
-              <div className="mt-12 flex flex-col gap-4 text-[#4A4941]/40 dark:text-[#DCD8C0]/30 text-[10px] uppercase tracking-widest">
-                <div>SYSTEM_VERSION: 1.0.42</div>
-                <div>LAST_SYNC: 11945.02.14</div>
-              </div>
+              
             </div>
           </motion.div>
         )}

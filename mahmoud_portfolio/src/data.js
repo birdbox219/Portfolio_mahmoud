@@ -1,4 +1,4 @@
-import resumePdf from './assets/Mahmoud_Elsayed_Unity_Resume.pdf';
+import resumePdf from './assets/Mahmoud_Elsayed_DFIR_CV.pdf';
 import profileImg from './assets/portfolio_image.jpg';
 import log2Img from './assets/LOGO_2.webp';
 import log3Img from './assets/Log_3_image.jpg';
@@ -7,8 +7,8 @@ import log4Img from './assets/LOG_4_updated.webp';
 export const PORTFOLIO_DATA = {
   // Global Operator Data
   operator: {
-    name: "OPERATOR_042",
-    status: "STATUS: OPERATIONAL",
+    name: "Mahmoud Elsayed Musa",
+    status: "DFIR Engineer",
     id: "ID_OP_042",
     resumeUrl: resumePdf,
   },
