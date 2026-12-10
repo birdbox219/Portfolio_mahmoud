@@ -305,7 +305,6 @@ export default function SignalPurge({ onWin, onFail }) {
                 g.purgeCount++;
                 g.flashAlpha = Math.min(g.flashAlpha + 0.08, 0.4);
                 burstParticles(e.x, e.y, 8);
-              } else {
               }
             }
           });

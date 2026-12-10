@@ -263,12 +263,6 @@ export default function HiddenTerminal() {
     ]);
   }, [dispatch]);
 
-  const handleKeyInput = (e) => {
-    // Only play key sound for printable characters
-    if (e.key.length === 1) {
-    }
-  };
-
   if (!state.terminalOpen) return null;
 
   const promptPath = state.hasElevated ? 'operator@portfolio:~/elevated' : 'operator@portfolio:~';
@@ -330,7 +324,6 @@ export default function HiddenTerminal() {
               className="terminal-input"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
-              onKeyDown={handleKeyInput}
               autoFocus
               spellCheck="false"
               autoComplete="off"

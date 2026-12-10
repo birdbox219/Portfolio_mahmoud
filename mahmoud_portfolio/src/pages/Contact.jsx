@@ -23,7 +23,7 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.message) {
+    if (!formData.name.trim() || !formData.message.trim()) {
       setLogs(prev => [...prev, "Enter your name and message."]);
       return;
     }
@@ -186,7 +186,7 @@ export default function Contact() {
               <div role="log" aria-live="polite" ref={logContainerRef} className="flex flex-col gap-1 font-label-md text-label-md text-primary opacity-80 max-h-32 overflow-y-auto custom-scrollbar pr-2">
                 {logs.map((log, idx) => {
                   const isLast = idx === logs.length - 1;
-                  const isError = log.includes('ERROR');
+                  const isError = /error/i.test(log);
                   return (
                     <div key={idx} className={`${isLast ? 'text-on-surface' : ''} ${isError ? 'text-error' : ''}`}>
                       {log}

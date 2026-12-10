@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import PageWrapper from '../components/PageWrapper';
 import Typewriter from '../components/Typewriter';
+import { posts } from '../posts';
 import { PORTFOLIO_DATA } from '../data';
 import WireframeAnimation from '../components/WireframeAnimation';
 
@@ -18,10 +19,12 @@ const itemVariants = {
   visible: { opacity: 1, x: 0, transition: { duration: 0.3, ease: 'easeOut' } }
 };
 
+const featured = posts.find(post => post.slug === 'nikke-launcher-investigation');
+
 export default function Home() {
   return (
     <PageWrapper>
-      <main className="effect-scanlines flex-grow pb-10 flex items-center min-h-screen px-4 md:px-margin overflow-hidden relative">
+      <main className="effect-scanlines flex-grow pb-10 flex flex-col justify-center gap-stack-lg min-h-screen px-4 md:px-margin overflow-hidden relative">
         <div className="max-w-container-max w-full flex justify-between items-center relative">
           <motion.div 
             className="flex flex-col gap-stack-lg max-w-3xl lg:w-3/5 relative z-10"
@@ -55,17 +58,27 @@ export default function Home() {
                   arrow_forward
                 </span>
               </Link>
-              <Link to="/blog/nikke-launcher-investigation" className="mt-4 inline-block font-body-md text-on-surface-variant underline underline-offset-4">
-                How I investigated the NIKKE launcher compromise on my PC
-              </Link>
+
             </motion.div>
           </motion.div>
           
           {/* Side Animation */}
-          <div className="hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 w-[500px] h-[500px] pointer-events-none">
+          <div className="hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 w-[40%] max-w-[500px] h-full pointer-events-none">
             <WireframeAnimation />
           </div>
         </div>
+        <section aria-labelledby="featured-heading" className="max-w-container-max w-full border-t border-outline-variant pt-stack-md">
+          <h2 id="featured-heading" className="font-label-md text-label-md uppercase tracking-[0.15em] text-on-surface-variant mb-stack-sm">
+            Featured investigation
+          </h2>
+          <Link to={'/blog/' + featured.slug} className="block max-w-3xl border-l-2 border-primary-container bg-surface-container-low/70 px-stack-md py-stack-md hover:bg-tertiary-container focus-visible:outline focus-visible:outline-primary transition-colors">
+            <div className="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">
+              {featured.topic} · <time dateTime={featured.date}>{featured.displayDate}</time>
+            </div>
+            <h3 className="font-headline-md text-headline-md text-on-surface mt-stack-sm">{featured.title}</h3>
+            <p className="font-body-md text-body-md text-on-surface-variant mt-stack-sm">{featured.intro}</p>
+          </Link>
+        </section>
       </main>
     </PageWrapper>
   );

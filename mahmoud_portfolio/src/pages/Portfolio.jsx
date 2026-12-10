@@ -7,6 +7,9 @@ import portrait from '../assets/portfolio_image.jpg';
 
 const certificate = id => 'https://p.ost2.fyi/certificates/' + id;
 const milestones = [
+  ['December 2026', 'FOR508 · Advanced Incident Response, Threat Hunting, and Digital Forensics', 'Completed the course and hands-on labs.'],
+  ['December 2026', 'FOR500 · Windows Forensic Analysis', 'Completed the course and Windows forensics labs.'],
+  ['November 2026', 'FOR610 · Reverse-Engineering Malware', 'Coursework in malware analysis and reverse engineering.'],
   ['November 2026', 'Investigated the NIKKE launcher compromise', 'Correlated launcher logs, Windows events, and a shadow copy on my own PC.', '/blog/nikke-launcher-investigation'],
   ['October 5, 2026', 'Symbolic Analysis', 'OpenSecurityTraining2 · Reverse Engineering 3201', certificate('5e0811b2e0304c6998e4eb9cc5f7900c')],
   ['September 29, 2026', 'Introductory Ghidra', 'OpenSecurityTraining2 · Debuggers 1102', certificate('ecba64a102234ce49be5530083d80e58')],
